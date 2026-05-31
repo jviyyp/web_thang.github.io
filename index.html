@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phan Bá Thắng | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #FF5722;
+      --dark: #0D0D0D;
+      --card: #161616;
+      --border: #252525;
+      --text: #e0e0e0;
+      --muted: #666;
+      --yellow: #FFC107;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 48px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,87,34,0.10) 0%, transparent 70%);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .hero-bg-num {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: min(38vw, 380px);
+      color: rgba(255,87,34,0.04);
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .content { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; width: 100%; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,87,34,0.12);
+      border: 1px solid rgba(255,87,34,0.28);
+      color: var(--orange);
+      font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px;
+      margin-bottom: 28px; width: fit-content;
+      animation: fadeUp .6s ease both;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: min(14vw, 130px);
+      line-height: .9;
+      letter-spacing: -1px;
+      animation: fadeUp .7s .08s ease both;
+    }
+    h1 em { color: var(--orange); font-style: normal; }
+
+    .tagline {
+      font-size: 17px; color: var(--muted); font-weight: 300;
+      margin-top: 22px; max-width: 420px; line-height: 1.65;
+      animation: fadeUp .7s .16s ease both;
+    }
+
+    .pills {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 32px;
+      animation: fadeUp .7s .24s ease both;
+    }
+    .pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 8px 18px; border-radius: 100px;
+      font-size: 13px; color: var(--muted);
+      transition: border-color .2s, color .2s; cursor: default;
+    }
+    .pill:hover { border-color: var(--orange); color: var(--text); }
+
+    /* PLAYER */
+    .player-wrap { margin-top: 44px; animation: fadeUp .7s .32s ease both; }
+
+    .player {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      max-width: 430px;
+      position: relative; overflow: hidden;
+    }
+    .player::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(255,87,34,0.06), transparent 55%);
+      pointer-events: none;
+    }
+
+    .player-top { display: flex; align-items: center; gap: 16px; }
+
+    .play-btn {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--orange); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 0 22px rgba(255,87,34,.35);
+    }
+    .play-btn:hover { transform: scale(1.1); box-shadow: 0 0 30px rgba(255,87,34,.5); }
+    .play-btn:active { transform: scale(.97); }
+    .play-btn svg { pointer-events: none; }
+
+    .player-meta { flex: 1; min-width: 0; }
+    .player-name {
+      font-size: 14px; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .player-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* EQ bars */
+    .eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; margin-left: 6px; }
+    .eq-bar {
+      width: 3px; background: var(--orange); border-radius: 2px;
+      transform-origin: bottom; animation: bars .75s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .eq-bar:nth-child(2) { animation-delay: .13s; height: 60%; }
+    .eq-bar:nth-child(3) { animation-delay: .26s; height: 40%; }
+    .eq-bar:nth-child(4) { animation-delay: .39s; height: 80%; }
+    .eq.playing .eq-bar { animation-play-state: running; }
+
+    /* Progress */
+    .player-bottom { margin-top: 14px; }
+    .prog-bar {
+      width: 100%; height: 3px; background: var(--border);
+      border-radius: 3px; cursor: pointer; position: relative;
+    }
+    .prog-fill {
+      height: 100%; background: var(--orange);
+      border-radius: 3px; width: 0%;
+      pointer-events: none;
+    }
+    .prog-bar:hover .prog-fill { filter: brightness(1.2); }
+    .time-row {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--muted); margin-top: 5px;
+    }
+
+    /* Volume */
+    .vol-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .vol-lbl { font-size: 12px; color: var(--muted); }
+    input[type=range].vol {
+      -webkit-appearance: none; flex: 1;
+      height: 3px; background: var(--border);
+      border-radius: 3px; outline: none; cursor: pointer;
+    }
+    input[type=range].vol::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--orange); cursor: pointer;
+    }
+
+    /* MAIN */
+    main { padding: 0 48px 80px; max-width: 860px; margin: 0 auto; }
+    section { margin-bottom: 72px; }
+    .sec-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 22px;
+    }
+
+    /* ABOUT GRID */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px 20px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(255,87,34,.5); transform: translateY(-2px); }
+    .card-ico { font-size: 26px; margin-bottom: 10px; }
+    .card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* STATS */
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 16px; text-align: center;
+    }
+    .stat-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 50px; color: var(--orange); line-height: 1;
+    }
+    .stat-l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* PASSIONS */
+    .passion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .passion-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 30px 24px;
+      position: relative; overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .passion-card:hover { border-color: rgba(255,87,34,.5); transform: translateY(-3px); }
+    .passion-bg {
+      position: absolute; right: -8px; bottom: -8px;
+      font-size: 76px; opacity: .05; pointer-events: none; user-select: none;
+    }
+    .passion-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px; letter-spacing: .5px; margin-bottom: 8px;
+    }
+    .passion-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 36px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    footer strong { color: var(--orange); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(.65); }
+    }
+    @keyframes bars {
+      0%,100% { transform: scaleY(.25); }
+      50%      { transform: scaleY(1); }
+    }
+
+    @media (max-width: 600px) {
+      header, main { padding-left: 22px; padding-right: 22px; }
+      .about-grid, .passion-grid, .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hero-glow"></div>
+  <div class="hero-bg-num">14</div>
+
+  <div class="content">
+    <div class="badge"><span class="badge-dot"></span> Portfolio 2025</div>
+
+    <h1>Phan Bá<br><em>Thắng</em></h1>
+
+    <p class="tagline">14 tuổi · Yêu bóng rổ &amp; âm nhạc · Đang học cách trở nên xuất sắc mỗi ngày.</p>
+
+    <div class="pills">
+      <div class="pill">🏀 Bóng rổ</div>
+      <div class="pill">🎵 Âm nhạc</div>
+      <div class="pill">📚 Học sinh</div>
+      <div class="pill">🔥 Đam mê</div>
+    </div>
+
+    <!-- ── MUSIC PLAYER ── -->
+    <div class="player-wrap">
+      <div class="player">
+        <div class="player-top">
+          <button class="play-btn" id="playBtn" onclick="togglePlay()">
+            <svg id="icoPlay" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icoPause" width="18" height="18" viewBox="0 0 24 24" fill="white" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+
+          <div class="player-meta">
+            <div style="display:flex;align-items:center;">
+              <span class="player-name">Track của Thắng</span>
+              <div class="eq" id="eq">
+                <div class="eq-bar" style="height:55%"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar" style="height:35%"></div>
+                <div class="eq-bar"></div>
+              </div>
+            </div>
+            <div class="player-hint">Nhấn ▶ để nghe nhạc</div>
+          </div>
+        </div>
+
+        <div class="player-bottom">
+          <div class="prog-bar" id="progBar" onclick="seekTo(event)">
+            <div class="prog-fill" id="progFill"></div>
+          </div>
+          <div class="time-row">
+            <span id="tCur">0:00</span>
+            <span id="tTot">0:00</span>
+          </div>
+          <div class="vol-row">
+            <span class="vol-lbl">🔊</span>
+            <input type="range" class="vol" id="vol" min="0" max="1" step="0.02" value="0.8" oninput="audio.volume=+this.value">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="sec-label">Về tôi</div>
+    <div class="about-grid">
+      <div class="card">
+        <div class="card-ico">🎯</div>
+        <h3>Mục tiêu</h3>
+        <p>Trở thành phiên bản tốt nhất của chính mình — cả trên sân bóng lẫn trong cuộc sống.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">💡</div>
+        <h3>Tính cách</h3>
+        <p>Năng động, vui vẻ và luôn tìm điều mới để khám phá. Mỗi ngày là cơ hội phát triển.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">🏫</div>
+        <h3>Học tập</h3>
+        <p>Học không chỉ từ sách giáo khoa mà còn từ trải nghiệm — bóng rổ dạy tôi rất nhiều.</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">🌟</div>
+        <h3>Giá trị</h3>
+        <p>Kiên trì, trung thực và cố gắng hết sức. Đó là phương châm của Phan Bá Thắng.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label">Số liệu</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">14</div><div class="stat-l">Tuổi</div></div>
+      <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Đam mê</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Cố gắng</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label">Đam mê</div>
+    <div class="passion-grid">
+      <div class="passion-card">
+        <div class="passion-bg">🏀</div>
+        <h3>Bóng rổ</h3>
+        <p>Không chỉ là thể thao — đó là cách tôi học về đồng đội, kỷ luật và vượt giới hạn bản thân.</p>
+      </div>
+      <div class="passion-card">
+        <div class="passion-bg">🎵</div>
+        <h3>Âm nhạc</h3>
+        <p>Âm nhạc giúp tôi thư giãn và cảm nhận cuộc sống sâu hơn. Luôn bên tôi ở mọi lúc mọi nơi.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Làm với ❤️ bởi <strong>Phan Bá Thắng</strong> · 2025</footer>
+
+<script>
+// ── AUDIO ──────────────────────────────────────────────
+const raw = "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
